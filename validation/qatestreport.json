@@ -1,0 +1,133 @@
+{
+  "contract": {
+    "name": "Python Engineering Contract",
+    "version": "1.0.0"
+  },
+  "results": [
+    {
+      "exit_code": 0,
+      "stdout": "usage: reference.py [-h] [-c CONFIG] [-v {0,1,2,3,4,5,6,7,8,9}] [-o OUTPUT]\n                    [-f {text,markdown,json}] [--explain [EXPLAIN]]\n                    [--version] [--validate VALIDATE] [--message MESSAGE]\n\nReference application\n\noptions:\n  -h, --help            show this help message and exit\n  -c, --config CONFIG\n  -v, --verbosity {0,1,2,3,4,5,6,7,8,9}\n  -o, --output OUTPUT\n  -f, --format {text,markdown,json}\n  --explain [EXPLAIN]\n  --version             show program's version number and exit\n  --validate VALIDATE\n  --message MESSAGE\n",
+      "stderr": "",
+      "status": "PASS",
+      "id": "T001",
+      "required": true,
+      "elapsed": 0.683479
+    },
+    {
+      "exit_code": 0,
+      "stdout": "# Application\nExplanation:\n\n    Reference application demonstrating the engineering contract.\n\nUsage:\n    $ python  reference [ options ]\n\nStyle:\n    Google Python Style Guide:\n    http://google.github.io/styleguide/pyguide.html\n\n    @name           reference\n    @version        1.0.0\n    @author-name    Wayne Schmidt\n    @author-email   wayne.kirk.schmidt@gmail.com\n    @license-name   Apache\n    @license-url    https://www.apache.org/licenses/LICENSE-2.0\n",
+      "stderr": "",
+      "status": "PASS",
+      "id": "T002",
+      "required": true,
+      "elapsed": 0.62297
+    },
+    {
+      "exit_code": 0,
+      "stdout": "\n## main\n`main() -> 'int'`\nExplanation:\n    Orchestrate application execution.\n\nRationale:\n    Keep application boundary explicit.\n\nArgs:\n    None\n\nReturns:\n    Process exit status.\n\nRaises:\n    SystemExit: argparse informational or usage exit.\n\nDependencies:\n    Application functions\n\nSide Effects:\n    Dispatches application or validation.\n\nExample:\n    main()\n",
+      "stderr": "",
+      "status": "PASS",
+      "id": "T003",
+      "required": true,
+      "elapsed": 0.6084
+    },
+    {
+      "exit_code": 0,
+      "stdout": "# Application\nExplanation:\n\n    Reference application demonstrating the engineering contract.\n\nUsage:\n    $ python  reference [ options ]\n\nStyle:\n    Google Python Style Guide:\n    http://google.github.io/styleguide/pyguide.html\n\n    @name           reference\n    @version        1.0.0\n    @author-name    Wayne Schmidt\n    @author-email   wayne.kirk.schmidt@gmail.com\n    @license-name   Apache\n    @license-url    https://www.apache.org/licenses/LICENSE-2.0\n\n## build_parser\n`build_parser() -> 'argparse.ArgumentParser'`\nExplanation:\n    Define command-line interface.\n\nRationale:\n    Centralize reserved arguments.\n\nArgs:\n    None\n\nReturns:\n    Argument parser.\n\nRaises:\n    None\n\nDependencies:\n    argparse\n\nSide Effects:\n    None\n\nExample:\n    build_parser()\n\n## configure_logging\n`configure_logging(output: 'Path', console: 'int', persistent: 'int') -> 'logging.Logger'`\nExplanation:\n    Configure console and persistent diagnostics.\n\nRationale:\n    Separate results from diagnostics.\n\nArgs:\n    output: Execution directory.\n    console: Console verbosity.\n    persistent: File verbosity.\n\nReturns:\n    Configured logger.\n\nRaises:\n    OSError: Cannot open log.\n\nDependencies:\n    logging\n\nSide Effects:\n    Creates log file and handlers.\n\nExample:\n    configure_logging(Path(\".\"), 0, 5)\n\n## create_output\n`create_output(root: 'Path | None') -> 'Path'`\nExplanation:\n    Allocate a unique run directory.\n\nRationale:\n    Preserve prior runs.\n\nArgs:\n    root: Optional output parent.\n\nReturns:\n    Run directory.\n\nRaises:\n    OSError: Cannot allocate directory.\n\nDependencies:\n    pathlib, datetime, tempfile\n\nSide Effects:\n    Creates directories.\n\nExample:\n    create_output(None)\n\n## explain\n`explain(target: 'str', output_format: 'str | None') -> 'int'`\nExplanation:\n    Render source documentation.\n\nRationale:\n    Keep source as documentation authority.\n\nArgs:\n    target: Documentation target.\n    output_format: Requested rendering format.\n\nReturns:\n    Exit status.\n\nRaises:\n    ValueError: Unknown target or format.\n\nDependencies:\n    inspect, sys\n\nSide Effects:\n    Writes STDOUT.\n\nExample:\n    explain(\"all\", \"markdown\")\n\n## initialize_variables\n`initialize_variables(args: 'argparse.Namespace') -> 'dict[str, Any]'`\nExplanation:\n    Resolve and validate effective settings.\n\nRationale:\n    Apply explicit CLI precedence.\n\nArgs:\n    args: Parsed command-line arguments.\n\nReturns:\n    Effective settings.\n\nRaises:\n    ValueError: Invalid settings.\n\nDependencies:\n    load_config\n\nSide Effects:\n    Reads configuration.\n\nExample:\n    initialize_variables(build_parser().parse_args([]))\n\n## load_config\n`load_config(path: 'Path | None') -> 'dict[str, Any]'`\nExplanation:\n    Load selected configuration.\n\nRationale:\n    Support CFG and YAML without merging files.\n\nArgs:\n    path: Selected file path.\n\nReturns:\n    Configuration mapping.\n\nRaises:\n    OSError, ValueError, configparser.Error: Invalid configuration.\n\nDependencies:\n    configparser, optional PyYAML\n\nSide Effects:\n    Reads configuration file.\n\nExample:\n    load_config(None)\n\n## main\n`main() -> 'int'`\nExplanation:\n    Orchestrate application execution.\n\nRationale:\n    Keep application boundary explicit.\n\nArgs:\n    None\n\nReturns:\n    Process exit status.\n\nRaises:\n    SystemExit: argparse informational or usage exit.\n\nDependencies:\n    Application functions\n\nSide Effects:\n    Dispatches application or validation.\n\nExample:\n    main()\n\n## run_application\n`run_application(settings: 'dict[str, Any]', output: 'Path', logger: 'logging.Logger') -> 'int'`\nExplanation:\n    Write and display the reference message.\n\nRationale:\n    Demonstrate application workflow.\n\nArgs:\n    settings: Validated effective settings.\n    output: Execution directory.\n    logger: Configured diagnostic logger.\n\nReturns:\n    Exit status.\n\nRaises:\n    OSError: Cannot write result.\n\nDependencies:\n    pathlib, logging\n\nSide Effects:\n    Writes result and logs.\n\nExample:\n    run_application(settings, output, logger)\n\n## validate_contract\n`validate_contract(path: 'Path') -> 'int'`\nExplanation:\n    Execute trusted YAML test commands.\n\nRationale:\n    Keep acceptance tests data driven.\n\nArgs:\n    path: Selected file path.\n\nReturns:\n    Aggregate exit status.\n\nRaises:\n    ValueError: Invalid contract; OSError: unreadable file.\n\nDependencies:\n    PyYAML, subprocess\n\nSide Effects:\n    Executes commands and writes STDOUT.\n\nExample:\n    validate_contract(Path(\"etc/pycontract.yml\"))\n",
+      "stderr": "",
+      "status": "PASS",
+      "id": "T004",
+      "required": true,
+      "elapsed": 0.675117
+    },
+    {
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Error: Unknown function: not_a_function\n",
+      "status": "PASS",
+      "id": "T005",
+      "required": true,
+      "elapsed": 0.690215
+    },
+    {
+      "exit_code": 0,
+      "stdout": "1.0.0\n",
+      "stderr": "",
+      "status": "PASS",
+      "id": "T006",
+      "required": true,
+      "elapsed": 0.761662
+    },
+    {
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "status": "PASS",
+      "id": "T007",
+      "required": true,
+      "elapsed": 0.719014
+    },
+    {
+      "status": "FAIL",
+      "error": "[Errno 2] No such file or directory: 'ruff'",
+      "id": "T008",
+      "required": true,
+      "elapsed": 0.00189
+    },
+    {
+      "status": "FAIL",
+      "error": "[Errno 2] No such file or directory: 'ruff'",
+      "id": "T009",
+      "required": true,
+      "elapsed": 0.000373
+    },
+    {
+      "status": "FAIL",
+      "error": "[Errno 2] No such file or directory: 'pylint'",
+      "id": "T010",
+      "required": true,
+      "elapsed": 0.000268
+    },
+    {
+      "status": "FAIL",
+      "error": "[Errno 2] No such file or directory: 'mypy'",
+      "id": "T011",
+      "required": true,
+      "elapsed": 0.000708
+    },
+    {
+      "status": "FAIL",
+      "error": "[Errno 2] No such file or directory: 'bandit'",
+      "id": "T012",
+      "required": true,
+      "elapsed": 0.000272
+    },
+    {
+      "exit_code": 0,
+      "stdout": ".......                                                                  [100%]\n7 passed in 5.59s\n",
+      "stderr": "",
+      "status": "PASS",
+      "id": "T013",
+      "required": true,
+      "elapsed": 7.318847
+    },
+    {
+      "exit_code": 0,
+      "stdout": ".......                                                                  [100%]\n7 passed in 5.13s\n",
+      "stderr": "/opt/pyvenv/lib/python3.13/site-packages/coverage/control.py:958: CoverageWarning: No data was collected. (no-data-collected); see https://coverage.readthedocs.io/en/7.13.3/messages.html#warning-no-data-collected\n  self._warn(\"No data was collected.\", slug=\"no-data-collected\")\n",
+      "status": "PASS",
+      "id": "T014",
+      "required": true,
+      "elapsed": 6.928157
+    },
+    {
+      "exit_code": 2,
+      "stdout": "Name                                  Stmts   Miss Branch BrPart  Cover\n-----------------------------------------------------------------------\nexamples/reference/bin/reference.py     199    199     72      0     0%\n-----------------------------------------------------------------------\nTOTAL                                   199    199     72      0     0%\nCoverage failure: total of 0 is less than fail-under=90\n",
+      "stderr": "",
+      "status": "FAIL",
+      "id": "T015",
+      "required": true,
+      "elapsed": 0.644713
+    }
+  ]
+}

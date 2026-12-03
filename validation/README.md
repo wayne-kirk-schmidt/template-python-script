@@ -1,0 +1,3 @@
+# Bootstrap validation
+
+See `pytest.txt`, `qatestreport.json` and `exit-status.txt` for actual execution results. Missing tools are failures, not waivers. Coverage currently uses subprocess-based tests and does not measure child processes correctly; coverage instrumentation needs correction. The full contract is not certified. Additional gaps include strict typing (Any in settings and YAML), formatting, complexity, complete logging lifecycle/timezone, complete schema validation, recursion protection beyond direct invocations, and additional operational tests. The template retains reference-specific application code to adapt manually. No vid2book refactor or GitHub publication has occurred.

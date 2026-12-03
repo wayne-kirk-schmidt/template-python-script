@@ -1,0 +1,27 @@
+def %%%TPL:FunctionName%%%(%%%TPL:FunctionArguments%%%) -> %%%TPL:ReturnType%%%:
+    """
+    Explanation:
+        %%%TPL:FunctionExplanation%%%
+
+    Rationale:
+        %%%TPL:FunctionRationale%%%
+
+    Args:
+        %%%TPL:FunctionArgumentDocumentation%%%
+
+    Returns:
+        %%%TPL:FunctionReturnDocumentation%%%
+
+    Raises:
+        %%%TPL:FunctionExceptionDocumentation%%%
+
+    Dependencies:
+        %%%TPL:FunctionDependencies%%%
+
+    Side Effects:
+        %%%TPL:FunctionSideEffects%%%
+
+    Example:
+        %%%TPL:FunctionExample%%%
+    """
+    %%%TPL:FunctionImplementation%%%
