@@ -37,7 +37,6 @@ On Windows PowerShell activate with `.venv\Scripts\Activate.ps1`. Runtime-only i
 - [x] Typed function documentation
 - [x] YAML-driven command validation
 - [ ] Full static-analysis and coverage acceptance (pending)
-- [ ] vid2book migration (next phase)
 
 ## Create an application
 
