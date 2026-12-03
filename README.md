@@ -41,7 +41,17 @@ On Windows PowerShell activate with `.venv\Scripts\Activate.ps1`. Runtime-only i
 
 ## Create an application
 
-Copy the script template into `<application>/bin/<application>.py`, the configuration into `etc/config.cfg`, and the README template into the application root. Replace every `%%%TPL:Name%%%` marker; adapt the reference-specific `--message`, settings and `run_application` implementation. Use the function template for additional functions before `main`. Copy and adapt the QA contract (including repository-relative test commands). Generate `SCRIPT.md` with `python bin/<application>.py --explain all > SCRIPT.md`. Review and execute only trusted QA contracts: they run commands with your account privileges. Run validation from the repository root. The validator currently resolves the working directory as the parent of the contract directory.
+* Copy the script template into `<application>/bin/<application>.py`
+* Copy the configuration into `etc/config.cfg`, and the README template into the application root.
+* Replace every `%%%TPL:Name%%%` marker.
+* Adapt the reference-specific `--message`, settings and `run_application` implementation.
+* Use the function template for additional functions before `main`.
+* Copy and adapt the QA contract (including repository-relative test commands).
+* Generate `SCRIPT.md` with `python bin/<application>.py --explain all > SCRIPT.md`.
+* Review and execute only trusted QA contracts: they run commands with your account privileges.
+* Run validation from the repository root.
+
+The validator currently resolves the working directory as the parent of the contract directory.
 
 ## Publish to GitHub
 
